@@ -83,7 +83,7 @@ export default function CodeViewerModal({ isOpen, onClose, componentData }) {
         </div>
 
         {/* Content Layout */}
-        <div className="flex flex-col flex-1 overflow-hidden min-h-[500px]">
+        <div className="flex-1 flex flex-col overflow-hidden min-h-[500px]">
           
           {/* Live Preview Area */}
           <div className={`flex-1 p-8 items-center justify-center bg-transparent overflow-auto custom-scrollbar ${activeTab === 'preview' ? 'flex' : 'hidden'}`}>
@@ -93,9 +93,9 @@ export default function CodeViewerModal({ isOpen, onClose, componentData }) {
           </div>
 
           {/* Raw Code Area */}
-          <div className={`flex-1 w-full relative group flex-col bg-[#0d1117] backdrop-blur-xl ${activeTab === 'code' ? 'flex' : 'hidden'}`}>
+          <div className={`flex-1 w-full relative flex flex-col bg-[#0d1117] backdrop-blur-xl overflow-hidden ${activeTab === 'code' ? '' : 'hidden'}`}>
             {/* Copy Button */}
-            <div className="absolute top-4 right-4 z-10">
+            <div className="sticky top-0 right-0 z-10 p-4 flex justify-end bg-[#0d1117]/95 border-b border-white/10">
               <button
                 onClick={handleCopy}
                 className={`
@@ -120,8 +120,8 @@ export default function CodeViewerModal({ isOpen, onClose, componentData }) {
               </button>
             </div>
 
-            <div className="flex-1 overflow-auto p-6 font-mono text-sm leading-relaxed text-blue-200/90 custom-scrollbar mt-12">
-              <pre>
+            <div className="flex-1 w-full overflow-y-scroll p-6 font-mono text-sm leading-relaxed text-blue-200/90 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent hover:scrollbar-thumb-white/40">
+              <pre className="whitespace-pre-wrap break-words">
                 <code>
                   {componentData.code.trim()}
                 </code>
