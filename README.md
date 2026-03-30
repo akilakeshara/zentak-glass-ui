@@ -6,7 +6,7 @@
 
 A modern, highly customizable glassmorphism UI library built with React and Tailwind CSS. Elevate your next dashboard or client project with stunning, semi-transparent components equipped with smooth transitions and premium aesthetics.
 
-## ✨ What's New (v1.0.7)
+## ✨ What's New (v1.0.8)
 
 - **NEW Component**: Added `SmartCartButton` ✨ — A delightful animated "Add to Cart" button featuring a multi-stage animation with a sliding product box, cart icon, success ripple, and checkmark confirmation. Perfect for e-commerce UIs.
 - All 16 components now fully production-ready and optimized.
@@ -36,7 +36,7 @@ npm install zentak-glass-ui
 If you want to lock to the latest published version:
 
 ```bash
-npm install zentak-glass-ui@1.0.7
+npm install zentak-glass-ui@1.0.8
 ```
 
 Notes:
