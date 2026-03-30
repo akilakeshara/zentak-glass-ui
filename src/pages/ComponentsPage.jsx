@@ -21,6 +21,8 @@ import HolographicCard from '../components/ui/HolographicCard';
 import holographicCardCode from '../components/ui/HolographicCard.jsx?raw';
 import TaskBoard from '../components/ui/TaskBoard';
 import taskBoardCode from '../components/ui/TaskBoard.jsx?raw';
+import SmartCartButton from '../components/ui/SmartCartButton';
+import smartCartButtonCode from '../components/ui/SmartCartButton.jsx?raw';
 
 // --- Code Strings ---
 const codeStrings = {
@@ -727,6 +729,21 @@ export default function ComponentsPage() {
           >
             <div className="w-full h-full flex justify-center items-center py-8">
               <TaskBoard />
+            </div>
+          </GlassCard>
+
+          {/* Smart Cart Button Component */}
+          <GlassCard 
+            title="Smart Cart Button" 
+            className="min-h-[250px]"
+            onClick={() => handleOpenModal(
+              "Smart Cart Button", 
+              <SmartCartButton />,
+              smartCartButtonCode
+            )}
+          >
+            <div className="flex justify-center items-center">
+              <SmartCartButton />
             </div>
           </GlassCard>
 

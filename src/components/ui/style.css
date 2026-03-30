@@ -783,3 +783,192 @@
   background: linear-gradient(135deg, rgba(236,72,153,0.3), rgba(0,229,255,0.3), rgba(234,179,8,0.3));
   box-shadow: 0 2px 5px rgba(0,0,0,0.3), inset 0 0 5px rgba(255,255,255,0.5);
 }
+
+/* =========================================
+   🛒 SMART CART BUTTON STYLES
+========================================= */
+
+/* CORE BUTTON STYLES */
+.smart-cart-btn {
+  position: relative;
+  width: 220px; 
+  height: 60px;
+  background: linear-gradient(135deg, #3b82f6, #a855f7);
+  border: 1px solid transparent; 
+  border-radius: 30px;
+  cursor: pointer; 
+  outline: none;
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4);
+  transition: width 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+              background 0.4s ease,
+              box-shadow 0.4s ease,
+              border 0.4s ease;
+  overflow: hidden;
+}
+
+.smart-cart-btn:hover { 
+  transform: translateY(-3px); 
+  box-shadow: 0 15px 35px rgba(168, 85, 247, 0.6); 
+}
+
+/* Text Container */
+.smart-cart-btn-text {
+  position: absolute; 
+  width: 100%; 
+  top: 50%; 
+  left: 0; 
+  transform: translateY(-50%);
+  color: #fff; 
+  font-size: 1.1rem; 
+  font-weight: 500;
+  display: flex; 
+  justify-content: center; 
+  gap: 10px; 
+  align-items: center;
+  transition: all 0.3s ease;
+  white-space: nowrap; 
+}
+
+/* Vehicle Container */
+.smart-cart-vehicle-container {
+  position: absolute; 
+  top: 50%; 
+  left: -60px;
+  transform: translateY(-50%);
+  width: 50px; 
+  height: 50px;
+  pointer-events: none;
+  opacity: 0; 
+  visibility: hidden;
+}
+
+.smart-cart-cart-icon { 
+  position: absolute; 
+  bottom: 0; 
+  left: 0; 
+  color: #fff; 
+  font-size: 1.8rem; 
+  z-index: 2; 
+  transform-origin: bottom center; 
+}
+
+.smart-cart-product-box { 
+  position: absolute; 
+  top: -60px; 
+  left: 12px; 
+  color: #facc15; 
+  font-size: 1.1rem; 
+  z-index: 1; 
+  opacity: 0; 
+}
+
+/* ADDING STATE */
+.smart-cart-btn.is-adding {
+  pointer-events: none;
+  background: rgba(168, 85, 247, 0.15); 
+  border: 1px solid #a855f7;
+  box-shadow: inset 0 0 15px rgba(168, 85, 247, 0.3), 0 10px 25px rgba(168, 85, 247, 0.4);
+}
+
+.smart-cart-btn.is-adding .smart-cart-btn-text,
+.smart-cart-btn.is-success .smart-cart-btn-text {
+  opacity: 0; 
+  transform: translateY(20px); 
+  visibility: hidden;
+}
+
+.smart-cart-btn.is-adding .smart-cart-vehicle-container {
+  opacity: 1; 
+  visibility: visible;
+  animation: smartCartDriveThrough 2s forwards cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.smart-cart-btn.is-adding .smart-cart-product-box { 
+  animation: smartCartDropPerfectly 2s forwards cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.smart-cart-btn.is-adding .smart-cart-cart-icon { 
+  animation: smartCartBounce 2s forwards cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+@keyframes smartCartDriveThrough {
+  0% { left: -50px; }
+  25%, 55% { left: 50%; transform: translate(-50%, -50%); }
+  65% { left: 50%; transform: translate(-50%, -50%) rotate(-10deg); }
+  100% { left: 120%; transform: translate(-50%, -50%) rotate(-10deg); }
+}
+
+@keyframes smartCartDropPerfectly {
+  0%, 25% { top: -60px; opacity: 0; transform: scale(1); }
+  30% { opacity: 1; top: -20px; }
+  38% { top: 12px; transform: scale(1); }
+  43% { top: 18px; transform: scale(0.6); opacity: 0.8; }
+  60%, 100% { top: 15px; transform: scale(0.8); opacity: 1; }
+}
+
+@keyframes smartCartBounce {
+  0%, 36% { transform: scale(1); }
+  40% { transform: scaleY(0.75) scaleX(1.1) translateY(8px); color: #00e5ff; }
+  50%, 100% { transform: scale(1) translateY(0); color: #fff; }
+}
+
+/* SUCCESS STATE */
+.smart-cart-btn.is-success {
+  width: 60px;
+  background: #10b981;
+  border-color: transparent;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Ripple Effect */
+.smart-cart-success-ripple {
+  position: absolute; 
+  top: 50%; 
+  left: 50%; 
+  width: 60px; 
+  height: 60px;
+  background: transparent; 
+  border: 3px solid #10b981; 
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1); 
+  opacity: 0; 
+  pointer-events: none;
+}
+
+.smart-cart-btn.is-success .smart-cart-success-ripple { 
+  animation: smartCartRippleBurst 0.6s ease-out forwards; 
+  animation-delay: 0.3s; 
+}
+
+@keyframes smartCartRippleBurst {
+  0% { 
+    transform: translate(-50%, -50%) scale(1); 
+    opacity: 1; 
+    border-width: 4px; 
+  }
+  100% { 
+    transform: translate(-50%, -50%) scale(2.5); 
+    opacity: 0; 
+    border-width: 0px; 
+  }
+}
+
+/* Checkmark Icon */
+.smart-cart-check-icon {
+  position: absolute; 
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0) rotate(-45deg);
+  color: #fff; 
+  font-size: 1.8rem; 
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.smart-cart-btn.is-success .smart-cart-check-icon {
+  opacity: 1; 
+  transform: translate(-50%, -50%) scale(1) rotate(0deg); 
+  transition-delay: 0.3s;
+}

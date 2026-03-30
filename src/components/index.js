@@ -13,3 +13,4 @@ export { default as MagneticButton } from './ui/MagneticButton';
 export { default as PasswordInput } from './ui/PasswordInput';
 export { default as HolographicCard } from './ui/HolographicCard';
 export { default as TaskBoard } from './ui/TaskBoard';
+export { default as SmartCartButton } from './ui/SmartCartButton';
