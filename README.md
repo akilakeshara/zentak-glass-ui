@@ -3,22 +3,31 @@
 [![NPM Version](https://img.shields.io/npm/v/zentak-glass-ui.svg)](https://www.npmjs.com/package/zentak-glass-ui)
 [![NPM Downloads](https://img.shields.io/npm/dt/zentak-glass-ui.svg)](https://www.npmjs.com/package/zentak-glass-ui)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Sponsor](https://img.shields.io/badge/💖_Sponsor-Zentak-ff69b4?style=flat&logo=github-sponsors)](https://github.com/sponsors/akilakeshara)
 
 A modern, highly customizable glassmorphism UI library built with React and Tailwind CSS. Elevate your next dashboard or client project with stunning, semi-transparent components equipped with smooth transitions and premium aesthetics.
 
-## ✨ What's New (v1.0.8)
+## 💖 Sponsor This Project
 
-- **NEW Component**: Added `SmartCartButton` ✨ — A delightful animated "Add to Cart" button featuring a multi-stage animation with a sliding product box, cart icon, success ripple, and checkmark confirmation. Perfect for e-commerce UIs.
-- All 16 components now fully production-ready and optimized.
+If you find **Zentak Glass UI** useful, consider sponsoring the project to support ongoing development, new components, and maintenance. Every contribution helps keep this library free and actively maintained!
 
-### Previous Highlights (v1.0.5 – v1.0.6)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor_on_GitHub-💖-ea4aaa?style=for-the-badge&logo=github-sponsors)](https://github.com/sponsors/akilakeshara)
 
-- **`TaskBoard`** — Interactive daily task management board with glassmorphic progress bar and animated checkboxes.
-- **`HolographicCard`** — Ultra-realistic 3D Visa Platinum card with double-sided flip animation and dynamic metallic glare.
-- **`PasswordInput`** — Advanced password field with real-time strength validation, caps lock detection, and live requirements checklist.
-- **`MagneticButton`** & **`GlassCard3D`** — Advanced pointer-driven motion components.
-- Polished glass background theme with softer glow and smoother motion.
-- Upgraded `GlassSidebar` with expandable hover navigation.
+Sponsors get:
+- 🏷️ Recognition in the README
+- 🚀 Priority feature requests
+- 💬 Direct support channel
+
+## ✨ What's New (v1.0.9)
+
+- **NEW Component**: Added `GlassUploader` ☁️ — A sleek drag-and-drop file uploader with glassmorphic card design, animated progress bar, and file details panel. Supports both drag-and-drop and browse interactions.
+- **NEW Component**: Added `MagicNavbar` 🪄 — A stylish bottom navigation bar with pop-up indicator animation, colorful active states, and smooth cubic-bezier transitions.
+- All 18 components now fully production-ready and optimized.
+
+### Previous Highlights
+
+- **v1.0.8**: `SmartCartButton` — Animated multi-stage "Add to Cart" button with sliding product box, cart icon, success ripple, and checkmark confirmation.
+- **v1.0.5 – v1.0.6**: `TaskBoard`, `HolographicCard`, `PasswordInput`, `MagneticButton`, `GlassCard3D` — Advanced interactive components with pointer-driven motion and expanded sidebar navigation.
 
 ## 🌐 Live Demo
 
@@ -36,7 +45,7 @@ npm install zentak-glass-ui
 If you want to lock to the latest published version:
 
 ```bash
-npm install zentak-glass-ui@1.0.8
+npm install zentak-glass-ui@1.0.9
 ```
 
 Notes:
@@ -49,15 +58,16 @@ Import any component and use it directly within your React application. The comp
 
 ```jsx
 import React from 'react';
-import { GlassButton, SmartCartButton } from 'zentak-glass-ui';
+import { GlassButton, GlassUploader, MagicNavbar } from 'zentak-glass-ui';
 
 function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-900 to-fuchsia-900 p-10 flex items-center justify-center gap-8">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-900 to-fuchsia-900 p-10 flex flex-col items-center gap-8">
       <GlassButton onClick={() => alert('Clicked!')}>
         Click Me ✨
       </GlassButton>
-      <SmartCartButton />
+      <GlassUploader />
+      <MagicNavbar />
     </div>
   );
 }
@@ -65,7 +75,7 @@ function App() {
 export default App;
 ```
 
-## 🧩 Available Components (16)
+## 🧩 Available Components (18)
 
 ### Core Elements
 | Component | Description |
@@ -81,6 +91,8 @@ export default App;
 ### Complex UI Blocks
 | Component | Description |
 |-----------|-------------|
+| **GlassUploader** ☁️ | Drag-and-drop file uploader with glassmorphic card, animated progress bar, and file details |
+| **MagicNavbar** 🪄 | Bottom navigation bar with pop-up indicator, colorful active states, and smooth animations |
 | **SmartCartButton** ✨ | Animated multi-stage "Add to Cart" button with product box, cart, ripple, and checkmark animations |
 | **HolographicCard** | Ultra-realistic 3D Visa card with double-sided flip and dynamic metallic glare |
 | **TaskBoard** | Interactive daily task board with glassmorphic progress bar and animated checkboxes |
@@ -115,7 +127,7 @@ npm run build
 ## 🔗 Package
 
 - NPM: **[https://www.npmjs.com/package/zentak-glass-ui](https://www.npmjs.com/package/zentak-glass-ui)**
-- Current release: **1.0.7**
+- Current release: **1.0.9**
 
 ## 📄 License
 
