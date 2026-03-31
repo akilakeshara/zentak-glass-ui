@@ -23,6 +23,10 @@ import TaskBoard from '../components/ui/TaskBoard';
 import taskBoardCode from '../components/ui/TaskBoard.jsx?raw';
 import SmartCartButton from '../components/ui/SmartCartButton';
 import smartCartButtonCode from '../components/ui/SmartCartButton.jsx?raw';
+import MagicNavbar from '../components/ui/MagicNavbar';
+import magicNavbarCode from '../components/ui/MagicNavbar.jsx?raw';
+import GlassUploader from '../components/ui/GlassUploader';
+import glassUploaderCode from '../components/ui/GlassUploader.jsx?raw';
 
 // --- Code Strings ---
 const codeStrings = {
@@ -516,6 +520,7 @@ export default function ComponentsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           
+          {/* Row 1: Simple Components (3 columns) */}
           {/* Buttons */}
           <GlassCard 
             title="Buttons" 
@@ -567,6 +572,7 @@ export default function ComponentsPage() {
             <GlassProfile name="John Doe" role="Senior Developer" />
           </GlassCard>
 
+          {/* Row 2: Secondary Simple Components (3 columns) */}
           {/* Toggle Switches */}
           <GlassCard 
             title="Toggle Switches" 
@@ -610,128 +616,7 @@ export default function ComponentsPage() {
             <GlassToast title="System Update" description="Your setup is complete." />
           </GlassCard>
 
-          {/* 3D Glass Card */}
-          <GlassCard
-            title="3D Glass Card"
-            className="col-span-1 md:col-span-2 lg:col-span-3 p-6 min-h-[520px] overflow-hidden"
-            onClick={() => handleOpenModal(
-              '3D Glass Card',
-              <div className="w-full"><GlassCard3D /></div>,
-              glassCard3DCode
-            )}
-          >
-            <div className="w-full">
-              <GlassCard3D />
-            </div>
-          </GlassCard>
-
-          {/* Login Form Complex Component */}
-          <GlassCard 
-            title="Complex Login Form" 
-            className="col-span-1 md:col-span-2 lg:col-span-3 flex justify-center p-8 min-h-[500px]"
-            onClick={() => handleOpenModal(
-              "Glass Login Form", 
-              <GlassLoginForm />,
-              codeStrings.loginForm
-            )}
-          >
-            <div className="w-full flex justify-center items-center my-4">
-              <GlassLoginForm />
-            </div>
-          </GlassCard>
-
-          {/* Magnetic Button Component */}
-          <GlassCard
-            title="Magnetic Button"
-            className="col-span-1 md:col-span-2 lg:col-span-3 p-6 min-h-[480px] overflow-hidden"
-            onClick={() => handleOpenModal(
-              'Magnetic Button',
-              <div className="w-full max-w-4xl"><MagneticButton /></div>,
-              magneticButtonCode
-            )}
-          >
-            <div className="w-full max-w-4xl">
-              <MagneticButton />
-            </div>
-          </GlassCard>
-
-          {/* Password Input Component */}
-          <GlassCard
-            title="Password Input"
-            className="col-span-1 md:col-span-2 lg:col-span-3 px-6 pt-6 pb-12 min-h-[530px] overflow-hidden"
-            onClick={() => handleOpenModal(
-              'Password Input',
-              <div className="w-full max-w-4xl"><PasswordInput /></div>,
-              passwordInputCode
-            )}
-          >
-            <div className="w-full max-w-4xl pb-6">
-              <PasswordInput />
-            </div>
-          </GlassCard>
-
-          {/* Holographic Card Component */}
-          <GlassCard
-            title="Holographic Card"
-            className="col-span-1 md:col-span-2 lg:col-span-3 px-6 pt-6 pb-12 min-h-[530px] overflow-hidden flex flex-col justify-center bg-[#050505]/40"
-            onClick={() => handleOpenModal(
-              'Holographic Card',
-              <div className="w-full flex justify-center py-12"><HolographicCard /></div>,
-              holographicCardCode
-            )}
-          >
-            <div className="w-full h-full flex items-center justify-center py-8">
-              <HolographicCard />
-            </div>
-          </GlassCard>
-
-          {/* Sidebar Complex Component */}
-          <GlassCard 
-            title="Glass Sidebar Navigation" 
-            className="col-span-1 md:col-span-2 lg:col-span-3 flex justify-center p-8 min-h-[700px] overflow-hidden"
-            onClick={() => handleOpenModal(
-              "Glass Sidebar", 
-              <div className="h-[600px] w-72"><GlassSidebar /></div>,
-              glassSidebarCode
-            )}
-          >
-            <div className="w-full flex justify-center items-center py-4">
-              <div className="h-[600px] w-72">
-                <GlassSidebar />
-              </div>
-            </div>
-          </GlassCard>
-
-          {/* Pricing Cards Complex Component */}
-          <GlassCard 
-            title="Glass Pricing Section" 
-            className="col-span-1 md:col-span-2 lg:col-span-3 p-8 min-h-[650px] overflow-hidden"
-            onClick={() => handleOpenModal(
-              "Glass Pricing Cards", 
-              <div className="w-full"><GlassPricing /></div>,
-              codeStrings.pricing
-            )}
-          >
-            <div className="w-full flex justify-center items-center py-8">
-              <GlassPricing />
-            </div>
-          </GlassCard>
-
-          {/* Task Board Component */}
-          <GlassCard 
-            title="Interactive Task Board" 
-            className="col-span-1 md:col-span-2 lg:col-span-3 p-8 min-h-[600px] overflow-hidden"
-            onClick={() => handleOpenModal(
-              "Task Board", 
-              <div className="w-full flex justify-center"><TaskBoard /></div>,
-              taskBoardCode
-            )}
-          >
-            <div className="w-full h-full flex justify-center items-center py-8">
-              <TaskBoard />
-            </div>
-          </GlassCard>
-
+          {/* Row 3: Mixed Layout (1 col + 2 cols) */}
           {/* Smart Cart Button Component */}
           <GlassCard 
             title="Smart Cart Button" 
@@ -747,7 +632,166 @@ export default function ComponentsPage() {
             </div>
           </GlassCard>
 
+          {/* Glass Uploader Component */}
+          <GlassCard 
+            title="Glass Uploader" 
+            className="min-h-[250px]"
+            onClick={() => handleOpenModal(
+              "Glass Uploader", 
+              <GlassUploader />,
+              glassUploaderCode
+            )}
+          >
+            <div className="flex justify-center items-center">
+              <GlassUploader />
+            </div>
+          </GlassCard>
+
+          {/* Magic Navbar Component (Takes 2 cols) */}
+          <GlassCard 
+            title="Magic Navbar" 
+            className="col-span-1 md:col-span-1 lg:col-span-2 min-h-[250px]"
+            onClick={() => handleOpenModal(
+              "Magic Navbar", 
+              <div className="w-full flex justify-center py-10"><MagicNavbar /></div>,
+              magicNavbarCode
+            )}
+          >
+            <div className="flex justify-center items-center w-full h-full py-12">
+              <MagicNavbar />
+            </div>
+          </GlassCard>
+
+          {/* Row 4: Complex Interactive Items (2 col + 1 col) */}
+          {/* Magnetic Button Component */}
+          <GlassCard
+            title="Magnetic Button"
+            className="col-span-1 md:col-span-1 lg:col-span-2 p-6 min-h-[480px] overflow-hidden"
+            onClick={() => handleOpenModal(
+              'Magnetic Button',
+              <div className="w-full max-w-4xl"><MagneticButton /></div>,
+              magneticButtonCode
+            )}
+          >
+            <div className="w-full max-w-4xl">
+              <MagneticButton />
+            </div>
+          </GlassCard>
+
+          {/* Password Input Component */}
+          <GlassCard
+            title="Password Input"
+            className="col-span-1 md:col-span-1 lg:col-span-1 px-6 pt-6 pb-12 min-h-[480px] overflow-hidden"
+            onClick={() => handleOpenModal(
+              'Password Input',
+              <div className="w-full max-w-4xl"><PasswordInput /></div>,
+              passwordInputCode
+            )}
+          >
+            <div className="w-full max-w-4xl pb-6">
+              <PasswordInput />
+            </div>
+          </GlassCard>
+
+          {/* Row 5: Full Width Display (3 columns) */}
+          {/* 3D Glass Card */}
+          <GlassCard
+            title="3D Glass Card"
+            className="col-span-1 md:col-span-2 lg:col-span-3 p-6 min-h-[520px] overflow-hidden"
+            onClick={() => handleOpenModal(
+              '3D Glass Card',
+              <div className="w-full"><GlassCard3D /></div>,
+              glassCard3DCode
+            )}
+          >
+            <div className="w-full">
+              <GlassCard3D />
+            </div>
+          </GlassCard>
+
+          {/* Row 6: Functional Layout (2 col + 1 col) */}
+          {/* Login Form Complex Component */}
+          <GlassCard 
+            title="Complex Login Form" 
+            className="col-span-1 md:col-span-1 lg:col-span-2 flex justify-center p-8 min-h-[600px]"
+            onClick={() => handleOpenModal(
+              "Glass Login Form", 
+              <GlassLoginForm />,
+              codeStrings.loginForm
+            )}
+          >
+            <div className="w-full flex justify-center items-center my-4">
+              <GlassLoginForm />
+            </div>
+          </GlassCard>
+
+          {/* Sidebar Complex Component */}
+          <GlassCard 
+            title="Glass Sidebar Navigation" 
+            className="col-span-1 md:col-span-1 lg:col-span-1 flex justify-center p-8 min-h-[600px] overflow-hidden"
+            onClick={() => handleOpenModal(
+              "Glass Sidebar", 
+              <div className="h-[600px] w-72"><GlassSidebar /></div>,
+              glassSidebarCode
+            )}
+          >
+            <div className="w-full flex justify-center items-center py-4">
+              <div className="h-[600px] w-72">
+                <GlassSidebar />
+              </div>
+            </div>
+          </GlassCard>
+
+          {/* Row 7: Showpieces (Full width) */}
+          {/* Holographic Card Component */}
+          <GlassCard
+            title="Holographic Card"
+            className="col-span-1 md:col-span-2 lg:col-span-3 px-6 pt-6 pb-12 min-h-[530px] overflow-hidden flex flex-col justify-center bg-[#050505]/40"
+            onClick={() => handleOpenModal(
+              'Holographic Card',
+              <div className="w-full flex justify-center py-12"><HolographicCard /></div>,
+              holographicCardCode
+            )}
+          >
+            <div className="w-full h-full flex items-center justify-center py-8">
+              <HolographicCard />
+            </div>
+          </GlassCard>
+
+          {/* Row 8: Dashboard Items (Full width) */}
+          {/* Task Board Component */}
+          <GlassCard 
+            title="Interactive Task Board" 
+            className="col-span-1 md:col-span-2 lg:col-span-3 p-8 min-h-[600px] overflow-hidden"
+            onClick={() => handleOpenModal(
+              "Task Board", 
+              <div className="w-full flex justify-center"><TaskBoard /></div>,
+              taskBoardCode
+            )}
+          >
+            <div className="w-full h-full flex justify-center items-center py-8">
+              <TaskBoard />
+            </div>
+          </GlassCard>
+
+          {/* Row 9: Pricing (Full width) */}
+          {/* Pricing Cards Complex Component */}
+          <GlassCard 
+            title="Glass Pricing Section" 
+            className="col-span-1 md:col-span-2 lg:col-span-3 p-8 min-h-[650px] overflow-hidden"
+            onClick={() => handleOpenModal(
+              "Glass Pricing Cards", 
+              <div className="w-full"><GlassPricing /></div>,
+              codeStrings.pricing
+            )}
+          >
+            <div className="w-full flex justify-center items-center py-8">
+              <GlassPricing />
+            </div>
+          </GlassCard>
+
         </div>
+
       </div>
 
       {/* Code Viewer Modal */}
