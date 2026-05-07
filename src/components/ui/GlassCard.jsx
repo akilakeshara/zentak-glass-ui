@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function GlassCard({ title, children, className = '', onClick }) {
+export default function GlassCard({ title, children, className = '', onClick, center = true }) {
   return (
     <div 
       onClick={onClick}
@@ -28,7 +28,7 @@ export default function GlassCard({ title, children, className = '', onClick }) 
         </div>
       )}
       
-      <div className="flex-1 flex items-center justify-center relative z-10">
+      <div className={`flex-1 flex ${center ? 'items-center justify-center' : 'items-start'} relative z-10 w-full`}>
         {children}
       </div>
     </div>

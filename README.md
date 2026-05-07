@@ -18,11 +18,11 @@ Sponsors get:
 - 🚀 Priority feature requests
 - 💬 Direct support channel
 
-## ✨ What's New (v1.0.9)
+## ✨ What's New (v1.0.10)
 
-- **NEW Component**: Added `GlassUploader` ☁️ — A sleek drag-and-drop file uploader with glassmorphic card design, animated progress bar, and file details panel. Supports both drag-and-drop and browse interactions.
-- **NEW Component**: Added `MagicNavbar` 🪄 — A stylish bottom navigation bar with pop-up indicator animation, colorful active states, and smooth cubic-bezier transitions.
-- All 18 components now fully production-ready and optimized.
+- **NEW Component**: Added `SlidingAuthPortal` 🚀 — A premium, interactive dual-panel authentication portal with fluid sliding animations, animated glowing orbs, glassmorphic inputs with SVG icons, and a mesmerizing shifting gradient overlay. Perfect for modern web apps.
+- **v1.0.9 Highlights**: `GlassUploader` (drag-and-drop file uploader) and `MagicNavbar` (bottom navigation bar).
+- All 19 components now fully production-ready and optimized.
 
 ### Previous Highlights
 
@@ -45,7 +45,7 @@ npm install zentak-glass-ui
 If you want to lock to the latest published version:
 
 ```bash
-npm install zentak-glass-ui@1.0.9
+npm install zentak-glass-ui@1.0.10
 ```
 
 Notes:
@@ -58,7 +58,7 @@ Import any component and use it directly within your React application. The comp
 
 ```jsx
 import React from 'react';
-import { GlassButton, GlassUploader, MagicNavbar } from 'zentak-glass-ui';
+import { GlassButton, GlassUploader, MagicNavbar, SlidingAuthPortal } from 'zentak-glass-ui';
 
 function App() {
   return (
@@ -75,7 +75,7 @@ function App() {
 export default App;
 ```
 
-## 🧩 Available Components (18)
+## 🧩 Available Components (19)
 
 ### Core Elements
 | Component | Description |
@@ -91,6 +91,7 @@ export default App;
 ### Complex UI Blocks
 | Component | Description |
 |-----------|-------------|
+| **SlidingAuthPortal** 🚀 | Interactive dual-panel sliding auth form with moving gradient overlay and animated orbs |
 | **GlassUploader** ☁️ | Drag-and-drop file uploader with glassmorphic card, animated progress bar, and file details |
 | **MagicNavbar** 🪄 | Bottom navigation bar with pop-up indicator, colorful active states, and smooth animations |
 | **SmartCartButton** ✨ | Animated multi-stage "Add to Cart" button with product box, cart, ripple, and checkmark animations |
@@ -127,7 +128,7 @@ npm run build
 ## 🔗 Package
 
 - NPM: **[https://www.npmjs.com/package/zentak-glass-ui](https://www.npmjs.com/package/zentak-glass-ui)**
-- Current release: **1.0.9**
+- Current release: **1.0.10**
 
 ## 📄 License
 
