@@ -16,3 +16,4 @@ export { default as TaskBoard } from './ui/TaskBoard';
 export { default as SmartCartButton } from './ui/SmartCartButton';
 export { default as MagicNavbar } from './ui/MagicNavbar';
 export { default as GlassUploader } from './ui/GlassUploader';
+export { default as SlidingAuthPortal } from './ui/SlidingAuthPortal';
